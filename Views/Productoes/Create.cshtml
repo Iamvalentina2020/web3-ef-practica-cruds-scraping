@@ -10,26 +10,26 @@
 <hr />
 <div class="row">
     <div class="col-md-4">
-        <form asp-action="Create">
+        <form asp-action="Create" id="productoForm">
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
             <div class="form-group">
                 <label asp-for="Nombre" class="control-label"></label>
-                <input asp-for="Nombre" class="form-control" />
+                <input asp-for="Nombre" class="form-control" required maxlength="100" />
                 <span asp-validation-for="Nombre" class="text-danger"></span>
             </div>
             <div class="form-group">
                 <label asp-for="Descripcion" class="control-label"></label>
-                <input asp-for="Descripcion" class="form-control" />
+                <input asp-for="Descripcion" class="form-control" maxlength="250" />
                 <span asp-validation-for="Descripcion" class="text-danger"></span>
             </div>
             <div class="form-group">
                 <label asp-for="Precio" class="control-label"></label>
-                <input asp-for="Precio" class="form-control" />
+                <input asp-for="Precio" class="form-control" type="number" step="0.01" min="0" max="99999.99" required />
                 <span asp-validation-for="Precio" class="text-danger"></span>
             </div>
             <div class="form-group">
                 <label asp-for="Stock" class="control-label"></label>
-                <input asp-for="Stock" class="form-control" />
+                <input asp-for="Stock" class="form-control" type="number" min="0" required />
                 <span asp-validation-for="Stock" class="text-danger"></span>
             </div>
             <div class="form-group">
@@ -44,5 +44,24 @@
 </div>
 
 @section Scripts {
-    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    @Html.Partial("_ValidationScriptsPartial")
+    <script>
+        document.getElementById('productoForm').addEventListener('submit', function(e) {
+            var precioInput = document.getElementById('Precio');
+            var stockInput = document.getElementById('Stock');
+            
+            if (parseFloat(precioInput.value) < 0 || parseFloat(precioInput.value) > 99999.99) {
+                alert('El precio debe estar entre 0 y 99999.99');
+                precioInput.focus();
+                e.preventDefault();
+                return;
+            }
+            
+            if (parseInt(stockInput.value) < 0) {
+                alert('El stock no puede ser negativo');
+                stockInput.focus();
+                e.preventDefault();
+            }
+        });
+    </script>
 }
